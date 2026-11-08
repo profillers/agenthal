@@ -1,0 +1,19 @@
+# In-memory queue: NEVER increase workers or use preload/reload.
+bind = '127.0.0.1:8767'
+workers = 1
+worker_class = 'gthread'
+threads = 8
+preload_app = False
+timeout = 360
+graceful_timeout = 320
+keepalive = 5
+max_requests = 0
+accesslog = None  # Query-string keys must never be logged.
+errorlog = '-'
+loglevel = 'warning'
+forwarded_allow_ips = '127.0.0.1,::1'
+secure_scheme_headers = {'X-FORWARDED-PROTO': 'https'}
+limit_request_line = 4094
+limit_request_fields = 32
+limit_request_field_size = 4096
+umask = 0o077

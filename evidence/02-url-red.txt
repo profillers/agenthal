@@ -1,0 +1,16 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_url_slice ________________________________
+
+    def test_url_slice():
+>       assert importlib.util.find_spec('security') is not None, 'URL security missing'
+E       AssertionError: URL security missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x763bd188d010>('security')
+E        +    where <function find_spec at 0x763bd188d010> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_urls.py:7: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_urls.py::test_url_slice - AssertionError: URL security missing
+1 failed in 0.02s

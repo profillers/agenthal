@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Cepte — AgentHAL</title><link rel="stylesheet" href="/static/app.css"><script src="/static/app.js" defer></script></head>
+<body><div class="shell"><header><a class="brand" href="/" aria-label="AgentHAL ana sayfa">AgentHAL<span class="dot"></span></a><span class="private">KİŞİSEL ARAÇLAR / 01</span></header>
+<main><div class="intro"><span class="eyebrow">BAĞLANTIYI AL. DOSYAYI SAKLA.</span><h1>Cepte<span>.</span></h1><p>İzlemek ya da dinlemek için.<br>Bir bağlantı, istediğin biçim.</p></div>
+<section class="workspace" aria-label="Medya indirme">
+{% if not authenticated %}
+<div class="section-heading"><span class="step">01</span><h2>Özel alanına giriş yap</h2></div><p class="hint">Erişim anahtarını gir. Anahtarın bu sayfada gösterilmez.</p>
+<form id="login-form"><label for="key">Erişim anahtarı</label><input id="key" name="key" type="password" autocomplete="current-password" required maxlength="512" placeholder="Özel erişim anahtarın"><button type="submit">Devam et <span aria-hidden="true">↗</span></button></form>
+{% else %}
+<form id="job-form"><div class="section-heading"><span class="step">01</span><h2>Bağlantını bırak</h2></div><label for="url">Video veya ses bağlantısı</label><input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…" required maxlength="2048"><fieldset><legend>Nasıl saklayalım?</legend><div class="formats"><label class="format"><input type="radio" name="format" value="mp4" checked><span><strong>MP4</strong><small>Video · en fazla 720p</small></span></label><label class="format"><input type="radio" name="format" value="mp3"><span><strong>MP3</strong><small>Ses · 192 kbps</small></span></label></div></fieldset><button type="submit">Dosyayı hazırla <span aria-hidden="true">↓</span></button></form>
+{% endif %}
+<div id="result" class="result" aria-live="polite" role="status"><span id="status">{% if authenticated %}Bağlantın hazır olduğunda başlayabiliriz.{% else %}Bu alan yalnızca erişim anahtarıyla kullanılabilir.{% endif %}</span><a id="download" class="download" hidden>Dosyayı indir ↓</a></div>
+</section><aside><div class="limits"><span>150 MB sınırı</span><span>En fazla 30 dakika</span><span>Dosyalar 1 saat saklanır</span></div><p><strong>Desteklenen kaynaklar</strong><br>YouTube · Instagram · Facebook · TikTok · Vimeo · archive.org<br><span class="muted">Deneme kaynağı: samplelib.com (5 saniyelik örnek)</span></p><p class="muted">Yalnızca indirme hakkına sahip olduğun, herkese açık içerikleri kullan. Özel hesap, oturum açma, DRM ve canlı yayın desteklenmez. Platformlar sunucu erişimini kısıtlayabilir.</p></aside></main><footer><span>AgentHAL / Cepte</span><span>Az adım. İşini görsün.</span></footer></div></body></html>

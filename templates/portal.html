@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+  <title>Keşfet — AgentHAL</title>
+  <link rel="stylesheet" href="/static/portal.css"><script src="/static/portal.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<div class="hub-layout">
+  <aside class="sidebar" aria-label="Ana gezinme">
+    <a class="brand" href="/" aria-label="AgentHAL ana sayfa"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25 16 5l11 20M10 18h12M16 18v9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Agent<span class="brand-hal">HAL</span></span></a>
+    <span class="nav-caption">ÇALIŞMA ALANI</span>
+    <nav><a class="nav-item active" href="/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 9-2 4-4 2 2-4 4-2Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>Keşfet</a></nav>
+    <div class="sidebar-note"><span class="tiny-label">TEK YER. NET ARAÇLAR.</span><p>İhtiyacın olan uygulamayı bul, işine devam et.</p></div>
+    <div class="access-note"><span class="access-dot" aria-hidden="true"></span><span>{% if authenticated %}Erişim açık{% else %}Anahtarla korunan alan{% endif %}</span></div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar"><span>Uygulama merkezi</span><span class="topbar-label">KİŞİSEL ARAÇLAR</span></header>
+    <main id="main" class="explore-main">
+      <div class="page-heading"><div><p class="eyebrow">AGENTHAL / KEŞFET</p><h1>Ne yapmak istersin?</h1><p class="lede">Bir araç seç. Gerekeni yap. Kaldığın yerden devam et.</p></div><span class="collection-label">Uygulama koleksiyonu</span></div>
+      <section class="catalog" aria-label="Uygulamaları keşfet">
+        <form class="search-bar" id="search-form" role="search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <label class="sr-only" for="app-search">Uygulama ara</label><input id="app-search" type="search" placeholder="Uygulama, kategori veya biçim ara…" autocomplete="off" maxlength="160" aria-controls="app-list"><button class="search-clear" id="clear-search" type="button" hidden>Temizle</button>
+        </form>
+        <div class="catalog-toolbar"><div class="category-list" role="group" aria-label="Kategoriye göre filtrele"><button class="category-button selected" type="button" data-category="" aria-pressed="true">Tümü <span>{{ apps|length }}</span></button>{% for category in apps|map(attribute='category')|unique %}<button class="category-button" type="button" data-category="{{ category }}" aria-pressed="false">{{ category }}</button>{% endfor %}</div><p id="match-count" class="match-count" role="status" aria-live="polite">{{ apps|length }} uygulama</p></div>
+        <div id="app-list" class="app-list">
+        {% for app in apps %}
+          <article class="app-card" data-name="{{ app.name }}" data-description="{{ app.description }}" data-category="{{ app.category }}" data-formats="{{ app.formats|join(' ') }}">
+            <div class="app-art" aria-hidden="true">{% if app.icon == 'manga' %}<svg viewBox="0 0 220 160" fill="none"><path d="M110 39c-21-12-44-12-65-4v89c22-8 45-8 65 4 20-12 43-12 65-4V35c-21-8-44-8-65 4Zm0 0v89M62 53c11-3 23-2 32 2M62 70c11-3 23-2 32 2M126 55c9-4 21-5 32-2M126 72c9-4 21-5 32-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{% else %}<svg viewBox="0 0 220 160" fill="none"><rect x="61" y="19" width="98" height="122" rx="16" stroke="currentColor" stroke-width="1.5"/><path d="M95 32h30M100 128h20M110 52v47m-18-18 18 18 18-18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 54H22v51h13m150-51h13v51h-13" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/></svg>{% endif %}<span>{{ app.formats|join(' / ') }}</span></div>
+            <div class="app-detail"><div class="app-meta"><span class="category-tag">{{ app.category }}</span><span class="access-tag">{% if authenticated %}Erişim açık{% else %}Erişim anahtarı gerekir{% endif %}</span></div><h2><a href="{{ app.path }}">{{ app.name }}</a></h2><p>{{ app.description }}</p><div class="app-bottom"><div class="format-tags" aria-label="Desteklenen biçimler">{% for format in app.formats %}<span>{{ format }}</span>{% endfor %}</div><a class="app-open" href="{{ app.path }}" aria-label="{{ app.name }} uygulamasını aç">Uygulamayı aç <span aria-hidden="true">↗</span></a></div></div>
+          </article>
+        {% endfor %}
+        </div>
+        <div id="empty-state" class="empty-state" {% if apps %}hidden{% endif %}><h2>Bir eşleşme bulamadık.</h2><p>Başka bir kelime dene ya da filtreleri temizleyerek tüm uygulamaları gör.</p><button id="reset-filters" class="secondary-button" type="button">Filtreleri temizle</button></div>
+      </section>
+      <section class="catalog-note" aria-label="Erişim hakkında"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><h2>Keşfetmek herkese açık. Kullanmak sana özel.</h2><p>{% if authenticated %}Erişimin açık. Bir uygulama seçerek hemen başlayabilirsin.{% else %}Uygulamayı açtığında erişim anahtarınla giriş yapabilirsin.{% endif %}</p></div></section>
+    </main>
+    <footer class="hub-footer"><span>AgentHAL</span><span>Gündelik işler için, doğrudan araçlar.</span></footer>
+  </div>
+</div>
+</body>
+</html>

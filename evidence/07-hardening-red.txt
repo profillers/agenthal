@@ -1,0 +1,60 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+__________________________ test_untrusted_auth_values __________________________
+
+tmp_path = PosixPath('/opt/data/cache/scratch/pytest-of-root/pytest-14/test_untrusted_auth_values0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7904614ba780>
+
+    def test_untrusted_auth_values(tmp_path,monkeypatch):
+        app=factory(tmp_path,monkeypatch);c=app.test_client()
+        for value in ['şifre','🔑',123,None]:
+>           assert c.post('/login',json={'key':value},headers=H).status_code==401
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_hardening.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../agenthal-venv/lib/python3.14/site-packages/werkzeug/test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+../agenthal-venv/lib/python3.14/site-packages/flask/testing.py:235: in open
+    response = super().open(
+../agenthal-venv/lib/python3.14/site-packages/werkzeug/test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../agenthal-venv/lib/python3.14/site-packages/werkzeug/test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../agenthal-venv/lib/python3.14/site-packages/werkzeug/test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../agenthal-venv/lib/python3.14/site-packages/flask/app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../agenthal-venv/lib/python3.14/site-packages/flask/app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+../agenthal-venv/lib/python3.14/site-packages/flask/app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../agenthal-venv/lib/python3.14/site-packages/flask/app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../agenthal-venv/lib/python3.14/site-packages/flask/app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+../agenthal-venv/lib/python3.14/site-packages/flask/app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    @app.post('/login')
+    def login():
+        data = request.get_json(silent=True)
+>       if not isinstance(data, dict) or not isinstance(data.get('key'), str) or not hmac.compare_digest(data['key'], token):
+                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: comparing strings with non-ASCII characters is not supported
+
+app.py:53: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_hardening.py::test_untrusted_auth_values - TypeError: compa...
+1 failed, 2 passed in 0.37s

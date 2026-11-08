@@ -1,0 +1,60 @@
+FF
+=================================== FAILURES ===================================
+___________________________ test_live_samplelib[mp4] ___________________________
+
+tmp_path = PosixPath('/opt/data/cache/scratch/pytest-of-root/pytest-10/test_live_samplelib_mp4_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c724e520>
+fmt = 'mp4'
+
+    @pytest.mark.skipif(os.environ.get('LIVE_MEDIA')!='1',reason='LIVE_MEDIA=1 ile gerçek ağ testi')
+    @pytest.mark.parametrize('fmt',['mp4','mp3'])
+    def test_live_samplelib(tmp_path,monkeypatch,fmt):
+        app=factory(tmp_path,monkeypatch);c=app.test_client()
+        c.post('/login',json={'key':TOKEN},headers=H)
+        r=c.post('/api/jobs',json={'url':URL,'format':fmt},headers=H)
+        assert r.status_code==202
+        ident=r.json['id']; deadline=time.monotonic()+310
+        try:
+            while time.monotonic()<deadline:
+                job=c.get('/api/jobs/'+ident).json
+                if job['status'] in ('ready','error'): break
+                time.sleep(.3)
+>           assert job['status']=='ready',job
+E           AssertionError: {'error': 'Medya hazırlanamadı. Bağlantıyı ve platform erişimini kontrol edin; özel içerik, canlı yayın veya uzun/büyük dosyalar desteklenmez.', 'format': 'mp4', 'id': 'b7235d93-044f-4a6f-9856-439b720f7a13', 'status': 'error'}
+E           assert 'error' == 'ready'
+E             
+E             - ready
+E             + error
+
+tests/test_live.py:21: AssertionError
+___________________________ test_live_samplelib[mp3] ___________________________
+
+tmp_path = PosixPath('/opt/data/cache/scratch/pytest-of-root/pytest-10/test_live_samplelib_mp3_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c724e8b0>
+fmt = 'mp3'
+
+    @pytest.mark.skipif(os.environ.get('LIVE_MEDIA')!='1',reason='LIVE_MEDIA=1 ile gerçek ağ testi')
+    @pytest.mark.parametrize('fmt',['mp4','mp3'])
+    def test_live_samplelib(tmp_path,monkeypatch,fmt):
+        app=factory(tmp_path,monkeypatch);c=app.test_client()
+        c.post('/login',json={'key':TOKEN},headers=H)
+        r=c.post('/api/jobs',json={'url':URL,'format':fmt},headers=H)
+        assert r.status_code==202
+        ident=r.json['id']; deadline=time.monotonic()+310
+        try:
+            while time.monotonic()<deadline:
+                job=c.get('/api/jobs/'+ident).json
+                if job['status'] in ('ready','error'): break
+                time.sleep(.3)
+>           assert job['status']=='ready',job
+E           AssertionError: {'error': 'Medya hazırlanamadı. Bağlantıyı ve platform erişimini kontrol edin; özel içerik, canlı yayın veya uzun/büyük dosyalar desteklenmez.', 'format': 'mp3', 'id': 'a34e6d4e-132c-40a2-8dbf-74d2f7a17ff0', 'status': 'error'}
+E           assert 'error' == 'ready'
+E             
+E             - ready
+E             + error
+
+tests/test_live.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_live.py::test_live_samplelib[mp4] - AssertionError: {'error...
+FAILED tests/test_live.py::test_live_samplelib[mp3] - AssertionError: {'error...
+2 failed in 3.55s

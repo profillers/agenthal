@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_playlist_rejected_before_any_entry ____________________
+
+tmp_path = PosixPath('/opt/data/cache/scratch/pytest-of-root/pytest-18/test_playlist_rejected_before_0')
+
+    def test_playlist_rejected_before_any_entry(tmp_path):
+        import worker
+>       assert hasattr(worker,'guarded_downloader'), 'extractor playlists not blocked'
+E       AssertionError: extractor playlists not blocked
+E       assert False
+E        +  where False = hasattr(<module 'worker' from '/opt/data/agenthal-site/worker.py'>, 'guarded_downloader')
+
+tests/test_playlist.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_playlist.py::test_playlist_rejected_before_any_entry - Asse...
+1 failed in 0.05s

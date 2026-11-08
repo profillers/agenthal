@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________________ test_wsgi_runtime _______________________________
+
+tmp_path = PosixPath('/opt/data/cache/scratch/pytest-of-root/pytest-16/test_wsgi_runtime0')
+
+    def test_wsgi_runtime(tmp_path):
+        root=Path(__file__).resolve().parents[1]
+>       assert (root/'wsgi.py').is_file(), 'WSGI entry missing'
+E       AssertionError: WSGI entry missing
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = (PosixPath('/opt/data/agenthal-site') / 'wsgi.py').is_file
+
+tests/test_runtime.py:16: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_runtime.py::test_wsgi_runtime - AssertionError: WSGI entry ...
+1 failed in 0.10s

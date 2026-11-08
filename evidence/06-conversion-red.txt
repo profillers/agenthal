@@ -1,0 +1,17 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_unknown_height_and_conversion ______________________
+
+tmp_path = PosixPath('/opt/data/cache/scratch/pytest-of-root/pytest-11/test_unknown_height_and_conver0')
+
+    def test_unknown_height_and_conversion(tmp_path):
+        import worker
+>       assert hasattr(worker,'finish_download'), 'final bounded conversion missing'
+E       AssertionError: final bounded conversion missing
+E       assert False
+E        +  where False = hasattr(<module 'worker' from '/opt/data/agenthal-site/worker.py'>, 'finish_download')
+
+tests/test_conversion.py:8: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_conversion.py::test_unknown_height_and_conversion - Asserti...
+1 failed in 0.05s

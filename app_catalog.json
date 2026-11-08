@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cepte",
+    "name": "Cepte",
+    "description": "Bir video bağlantısını MP4 video veya MP3 ses olarak kaydet. Biçimini seç, dosyanı hazırla ve indir.",
+    "category": "Medya",
+    "path": "/cepte/",
+    "icon": "media",
+    "formats": ["MP4", "MP3"]
+  },
+  {
+    "id": "one-piece",
+    "name": "One Piece Takibi",
+    "description": "Resmî kaynaklardan doğrulanan manga bilgileri, kısa Türkçe spoiler özetleri ve kapak görselleri. Her gün saat başı kontrol.",
+    "category": "Manga",
+    "path": "/one-piece/",
+    "icon": "manga",
+    "formats": ["Türkçe", "Saatlik"]
+  }
+]

@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________________ test_worker_slice _______________________________
+
+tmp_path = PosixPath('/opt/data/cache/scratch/pytest-of-root/pytest-3/test_worker_slice0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x793ea750a3f0>
+
+    def test_worker_slice(tmp_path, monkeypatch):
+>       assert importlib.util.find_spec('worker') is not None, 'bounded worker missing'
+E       AssertionError: bounded worker missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x793ea8621010>('worker')
+E        +    where <function find_spec at 0x793ea8621010> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_worker.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_worker.py::test_worker_slice - AssertionError: bounded work...
+1 failed in 0.03s

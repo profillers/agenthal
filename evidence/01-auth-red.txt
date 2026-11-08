@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________________ test_auth_slice ________________________________
+
+tmp_path = PosixPath('/opt/data/cache/scratch/pytest-of-root/pytest-0/test_auth_slice0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec5dbcfa3f0>
+
+    def test_auth_slice(tmp_path, monkeypatch):
+>       assert importlib.util.find_spec('app') is not None, 'auth application missing'
+E       AssertionError: auth application missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x7ec5dce15010>('app')
+E        +    where <function find_spec at 0x7ec5dce15010> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_auth.py:12: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_auth.py::test_auth_slice - AssertionError: auth application...
+1 failed in 0.03s
