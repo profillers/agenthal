@@ -16,5 +16,14 @@
     "path": "/one-piece/",
     "icon": "manga",
     "formats": ["Türkçe", "Saatlik"]
+  },
+  {
+    "id": "mobilite",
+    "name": "COP31 & Elektrikli Gündem",
+    "description": "Dolubatarya öncelikli COP31, elektrikli araç ve ÖTV gündemi. Kaynakları, doğrulama düzeyi ve kontrol durumu ile kısa Türkçe haberler.",
+    "category": "Gündem",
+    "path": "/mobilite/",
+    "icon": "news",
+    "formats": ["COP31", "EV", "ÖTV", "2 saat"]
   }
 ]

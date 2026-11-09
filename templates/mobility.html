@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COP31 &amp; Elektrikli Gündem · AgentHAL</title><link rel="stylesheet" href="/static/portal.css"><link rel="stylesheet" href="/static/mobility.css"></head>
+<body><a class="skip-link" href="#main">İçeriğe geç</a>
+<main id="main" class="mobility-shell">
+<nav class="mobility-nav" aria-label="Ana gezinme"><a href="/">← Uygulamalara dön</a><span>AgentHAL / Gündem</span></nav>
+<header class="mobility-header"><p class="mobility-eyebrow">İklim · Ulaşım · Politika</p><h1>COP31 &amp; Elektrikli Gündem</h1><p class="mobility-muted">Dolubatarya öncelikli haber akışı. Kısa Türkçe özetler, açık kaynaklar ve ayrı doğrulama düzeyleri.</p></header>
+{% if not authenticated %}
+<section class="mobility-panel mobility-login"><h2>Özel gündem alanı</h2><p>Haberleri ve kaynak kontrol durumunu görmek için giriş yapın.</p><form id="login-form" data-next="/mobilite/"><label for="key">Erişim anahtarı</label><input id="key" type="password" autocomplete="current-password" required><button type="submit">Giriş yap</button></form><div id="result" role="status" aria-live="polite"><p id="status">Anahtarınız yalnızca giriş doğrulaması için kullanılır.</p><a id="download" hidden>İndir</a></div></section><script src="/static/app.js" defer></script>
+{% else %}
+{% set categories = {'cop31':'COP31', 'ev':'Elektrikli araçlar', 'otv':'ÖTV'} %}
+<section class="mobility-panel mobility-monitor" aria-labelledby="monitor-title">
+<div class="mobility-section-heading"><h2 id="monitor-title">Kontrol durumu</h2><span class="mobility-badge state-{{ feed.status }}">{{ {'ready':'Veri doğrulandı','partial':'Kısmen doğrulandı','unavailable':'Veri kullanılamıyor'}[feed.status] }}</span></div>
+<dl class="mobility-times"><div><dt>Son kontrol denemesi</dt><dd><time datetime="{{ feed.checked_at }}">{{ human_time(feed.checked_at) }}</time></dd></div><div><dt>Son başarılı kontrol</dt><dd><time{% if feed.last_success_at %} datetime="{{ feed.last_success_at }}"{% endif %}>{{ human_time(feed.last_success_at) }}</time></dd></div><div><dt>Kontrol takvimi</dt><dd>{{ feed.schedule_text_tr }}</dd></div></dl>
+<p class="mobility-muted mobility-timezone">Saatler Europe/Istanbul saat diliminde gösterilir.</p>
+<p class="mobility-age{% if stale %} is-stale{% endif %}">{% if stale %}<strong>Güncellik uyarısı · </strong>{% endif %}{{ age_text }}{% if stale %} Son başarılı kontrol 4 saati geçtiğinde veya doğrulanamadığında kayıtlar güncel kabul edilmez.{% endif %}</p>
+<p>{{ feed.availability_note_tr }}</p>
+</section>
+<div class="mobility-content">
+<section aria-labelledby="news-title">
+<div class="mobility-section-heading"><h2 id="news-title">Gündem akışı</h2><span class="mobility-muted">{{ items|length }} kayıt</span></div>
+<nav class="mobility-filters" aria-label="Haber konuları"><a href="/mobilite/"{% if not topic %} aria-current="page"{% endif %}>Tümü</a>{% for key,label in categories.items() %}<a href="/mobilite/?konu={{ key }}"{% if topic == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<div id="news-list" class="mobility-news-list">
+{% for item in items %}
+<article class="mobility-panel mobility-story{% if item.priority or item.source_name|lower == 'dolubatarya' %} is-priority{% endif %}">
+<div class="mobility-story-labels"><span class="mobility-category">{{ categories[item.category] }}</span>{% if item.priority %}<span class="mobility-badge">Öncelikli</span>{% endif %}<span class="mobility-evidence">{{ {'official':'Resmî kaynak', 'reported':'Haber aktarımı', 'commentary':'Yorum / analiz'}[item.verification] }}</span></div>
+<h3><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title_tr }} <span aria-hidden="true">↗</span></a></h3>
+<p class="mobility-byline">{{ item.source_name }} · Yayın: <time{% if item.published_at %} datetime="{{ item.published_at }}"{% endif %}>{{ human_time(item.published_at) }}</time></p>
+<p class="mobility-summary">{{ item.summary_tr }}</p><p class="mobility-importance"><strong>Neden önemli?</strong> {{ item.importance_tr }}</p>
+<div class="mobility-story-foot"><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Kaynağı oku ↗</a><small class="mobility-muted">Kontrol: <time datetime="{{ item.checked_at }}">{{ human_time(item.checked_at) }}</time></small></div>
+</article>
+{% else %}<section class="mobility-panel"><h3>Gösterilecek doğrulanmış kayıt yok</h3><p>Bu görünümde kayıt bulunmaması yeni haber olmadığı anlamına gelmez. Kaynak kapsamını ve kontrol durumunu inceleyin; gerekirse diğer konuları seçin.</p></section>{% endfor %}
+</div>
+</section>
+<aside class="mobility-aside">
+<section class="mobility-panel" aria-labelledby="coverage-title"><h2 id="coverage-title">Kaynak kapsamı</h2><p class="mobility-muted">Her kaynak için son kontrolün sonucu.</p><ul class="mobility-coverage">{% for entry in feed.coverage %}<li><a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ entry.source }} ↗</a><span class="mobility-coverage-state state-{{ entry.status }}">{{ {'ok':'Kontrol edildi','partial':'Kısmen erişildi','unavailable':'Kaynağa erişilemedi'}[entry.status] }}</span><p>{{ entry.note_tr }}</p></li>{% else %}<li>Kaynak kontrol bilgisi doğrulanamadı; haber bulunmadığı sonucu çıkarılmaz.</li>{% endfor %}</ul></section>
+<section class="mobility-panel mobility-policy"><h2>Haber mi, resmî karar mı?</h2><p><strong>Resmî kaynak:</strong> Birincil kurum açıklaması veya yayımlanmış belge.</p><p><strong>Haber aktarımı:</strong> Yayın kuruluşunun aktardığı bilgi.</p><p><strong>Yorum / analiz:</strong> Değerlendirme, beklenti veya görüş; kesinleşmiş karar değildir.</p><p>Vergi mevzuatı için haber ve yorumlar tek başına hukuki dayanak değildir. ÖTV oranı, matrahı ve yürürlük tarihi resmî metinden ayrıca doğrulanmalıdır. Resmî kurum açıklaması etiketi de tek başına yürürlükte bir kanun anlamına gelmez.</p></section>
+</aside>
+</div>
+<footer class="mobility-footer"><span>Yalnızca okuma · Kaynak ve güncellik bilgisiyle</span><a href="/mobilite/">Sayfayı yeniden oku ↻</a></footer>
+{% endif %}
+</main></body></html>

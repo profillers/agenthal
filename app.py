@@ -127,4 +127,7 @@ def create_app(config=None):
     from onepiece import register_onepiece
     register_onepiece(app, authorized)
 
+    from mobility import register_mobility
+    register_mobility(app, authorized)
+
     return app
