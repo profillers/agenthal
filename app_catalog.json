@@ -25,5 +25,14 @@
     "path": "/mobilite/",
     "icon": "news",
     "formats": ["COP31", "EV", "ÖTV", "2 saat"]
+  },
+  {
+    "id": "uygulama-cevirici",
+    "name": "Uygulama Çevirici",
+    "description": "Site bağlantından LG webOS için IPK paketi, Android ve iOS için derlenecek kaynak projeler oluştur. Kurulum adımlarıyla indir.",
+    "category": "Geliştirici",
+    "path": "/uygulama-cevirici/",
+    "icon": "tools",
+    "formats": ["LG webOS", "IPK", "Android kaynak", "iOS kaynak"]
   }
 ]

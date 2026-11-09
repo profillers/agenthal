@@ -130,4 +130,7 @@ def create_app(config=None):
     from mobility import register_mobility
     register_mobility(app, authorized)
 
+    from sitewrap import register_sitewrap
+    register_sitewrap(app, authorized)
+
     return app

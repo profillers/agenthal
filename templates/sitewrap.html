@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr" data-theme="gece">
+<head>
+  <meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#10151c"><script src="/static/themes.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1"><title>Uygulama Çevirici — AgentHAL</title>
+  <link rel="stylesheet" href="/static/portal.css"><link rel="stylesheet" href="/static/sitewrap.css"><link rel="stylesheet" href="/static/themes.css">
+  {% if authenticated %}<script src="/static/sitewrap.js" defer></script>{% else %}<script src="/static/app.js" defer></script>{% endif %}
+</head>
+<body class="wrap-page">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<div class="wrap-shell">
+  <header class="wrap-header"><a class="brand" href="/" aria-label="AgentHAL ana sayfa">Agent<span class="brand-hal">HAL</span></a><a class="back-link" href="/">← Tüm uygulamalar</a>{% include '_theme_selector.html' %}</header>
+  <main id="main">
+    <div class="wrap-heading"><div><p class="eyebrow">AGENTHAL / GELİŞTİRİCİ ARAÇLARI</p><h1>Uygulama Çevirici<span>.</span></h1><p>Web siteni yanında götür. Önce hedef cihazını seç.</p></div><span class="wrap-badge">İlk sürüm</span></div>
+    {% if not authenticated %}
+    <section class="wrap-login" aria-labelledby="login-title"><p class="eyebrow">KORUMALI ÇALIŞMA ALANI</p><h2 id="login-title">Erişim anahtarınla devam et</h2><p>LG webOS için IPK, Android ve iOS için kaynak proje oluştur.</p><form id="login-form" data-next="/uygulama-cevirici/"><label for="key">Erişim anahtarı</label><input id="key" name="key" type="password" autocomplete="current-password" required maxlength="512"><button type="submit">Giriş yap →</button></form><div id="result" role="status" aria-live="polite"><span id="status">Mevcut AgentHAL anahtarını kullanabilirsin.</span><a id="download" hidden></a></div></section>
+    {% else %}
+    <div class="wrap-layout">
+      <form id="wrap-form" class="wrap-form">
+        <section class="wrap-step" aria-labelledby="target-title"><div class="wrap-section-title"><span>01</span><h2 id="target-title">Hedef platform</h2></div>
+          <fieldset class="wrap-targets"><legend class="sr-only">Uygulamanın çalışacağı platform</legend>
+            <label class="wrap-target"><input type="radio" name="platform" value="webos" checked><span><strong>LG TV</strong><small>webOS · IPK + kaynak ZIP</small></span></label>
+            <label class="wrap-target"><input type="radio" name="platform" value="android"><span><strong>Android</strong><small>Android Studio · Kaynak ZIP</small></span></label>
+            <label class="wrap-target"><input type="radio" name="platform" value="ios"><span><strong>iPhone / iPad</strong><small>Xcode · Kaynak ZIP</small></span></label>
+          </fieldset>
+        </section>
+        <section class="wrap-step" aria-labelledby="details-title"><div class="wrap-section-title"><span>02</span><h2 id="details-title">Site ve uygulama bilgileri</h2></div>
+          <label for="wrap-url">Site bağlantısı</label><input id="wrap-url" name="url" type="url" required maxlength="2048" placeholder="https://siteniz.com/" autocomplete="url" aria-describedby="url-help"><p class="wrap-help" id="url-help">Herkese açık HTTPS adresi kullan. Bu sürümde sorgu parametresi ve # bağlantıları kabul edilmez. Site sunucudan indirilmez veya kopyalanmaz.</p>
+          <label for="wrap-name">Uygulama adı</label><input id="wrap-name" name="name" required maxlength="60" placeholder="Benim Uygulamam" autocomplete="off">
+          <div class="wrap-fields"><div><label for="wrap-id">Paket kimliği</label><input id="wrap-id" name="app_id" required maxlength="120" pattern="[a-z][a-z0-9]*(\.[a-z][a-z0-9]*){2,}" placeholder="com.sirketim.uygulamam" autocomplete="off" spellcheck="false" aria-describedby="id-help"></div><div><label for="wrap-version">Sürüm</label><input id="wrap-version" name="version" required maxlength="20" pattern="[0-9]+\.[0-9]+\.[0-9]+" value="1.0.0" inputmode="decimal" aria-describedby="id-help"></div></div><p class="wrap-help" id="id-help">Kimlikte en az üç bölüm, küçük harf ve rakam kullan. Örnek: com.sirketim.uygulamam. Sürüm: 1.0.0.</p>
+        </section>
+        <section class="wrap-step wrap-submit"><label class="wrap-consent" for="wrap-rights"><input id="wrap-rights" type="checkbox" name="rights_confirmed" required><span>Bu siteyi uygulama olarak paketleme hakkına sahibim.</span></label><div class="wrap-actions"><button id="wrap-build" type="submit" data-kind="ipk">LG TV paketi oluştur (.ipk) ↓</button><button id="wrap-source" type="button" class="wrap-secondary">Kaynak projeyi indir (.zip)</button></div></section>
+        <div class="wrap-result" aria-live="polite" aria-atomic="true"><p id="wrap-status" role="status">Bilgileri doldur; oluşturduğun dosya burada görünsün.</p><a id="wrap-download" class="wrap-file" hidden>Dosyayı indir ↓</a></div>
+      </form>
+      <aside class="wrap-inspector" aria-label="Çıktı ve kurulum bilgileri"><p class="eyebrow">NE ELDE EDECEKSİN?</p><h2 id="output-title">LG webOS uygulama paketi</h2><p class="wrap-output-type" id="output-type">.IPK / KURULUM PAKETİ</p><p id="output-description">Siteni TV'de açan, internet bağlantısı gerektiren bir webOS uygulama kabuğu. Kaynak projeyi ayrıca indirebilirsin.</p><dl class="wrap-facts"><div><dt>Motor</dt><dd id="output-engine">webOS Hosted Web App</dd></div><div><dt>Varsayılan simge</dt><dd id="output-icon">Tek renk</dd></div><div><dt>Site içeriği</dt><dd>Çevrimiçi kalır</dd></div></dl><h3>Kurulum için</h3><p id="output-install">LG TV'de Developer Mode ve bilgisayarda webOS CLI gerekir. IPK dosyası, TV tarayıcısında tıklanarak kurulmaz. Geliştirici oturumunun süresi dolabilir.</p><p class="wrap-warning" id="output-warning">Paket oluşturulması, gerçek TV uyumluluğu veya LG mağaza onayı anlamına gelmez. Bu sürümde fiziksel TV testi yapılmaz.</p></aside>
+    </div>
+    {% endif %}
+    <section class="wrap-notes" aria-labelledby="limits-title"><h2 id="limits-title">Bir bağlantı, her cihazda aynı deneyim demek değil.</h2><div><h3>TV'de kumanda uyumu</h3><p>LG webOS hedeflenir. Samsung Tizen ayrı bir platformdur ve henüz desteklenmez. Sitenin kumanda, odak geçişleri ve büyük ekran için uygun olması gerekir; bunlar otomatik düzeltilmez.</p></div><div><h3>Mobil derleme ve mağaza</h3><p>Android çıktısı APK değil, derlenecek kaynak projedir. iOS çıktısı IPA değil, macOS / Xcode ve imzalama gerektiren kaynak projedir. Sadece siteyi sarmalayan uygulamalarda mağaza kabulü garanti değildir.</p></div><div><h3>Siteye bağlı sınırlar</h3><p>Giriş, ödeme, kamera, dosya yükleme ve DRM içerikleri her cihazda ayrıca test edilmelidir. Çevrimdışı kopya oluşturulmaz ve site sahipliği otomatik doğrulanmaz.</p></div></section>
+  </main>
+  <footer class="wrap-footer"><span>AgentHAL / Uygulama Çevirici</span><a href="/">Uygulama merkezine dön ↗</a></footer>
+</div>
+</body></html>
