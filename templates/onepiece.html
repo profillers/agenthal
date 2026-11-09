@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Piece · AgentHAL</title><link rel="stylesheet" href="/static/portal.css"><link rel="stylesheet" href="/static/onepiece.css"></head>
-<body><a class="skip-link" href="#main">İçeriğe geç</a><main id="main" class="op-shell"><nav><a href="/">← Uygulamalara dön</a><span>AgentHAL / One Piece</span></nav>
+<html lang="tr" data-theme="gece"><head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#10151c"><script src="/static/themes.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Piece · AgentHAL</title><link rel="stylesheet" href="/static/portal.css"><link rel="stylesheet" href="/static/onepiece.css"><link rel="stylesheet" href="/static/themes.css"></head>
+<body><a class="skip-link" href="#main">İçeriğe geç</a><main id="main" class="op-shell"><nav><a href="/">← Uygulamalara dön</a><span>AgentHAL / One Piece</span>{% include '_theme_selector.html' %}</nav>
 <h1>One Piece</h1>
 {% if not authenticated %}
 <section class="op-panel"><h2>Özel izleme alanı</h2><p>Doğrulanmış bölüm bilgilerini görmek için giriş yapın.</p><form id="login-form" data-next="/one-piece/"><label for="key">Erişim anahtarı</label><input id="key" type="password" autocomplete="current-password" required><button type="submit">Giriş yap</button></form><div id="result" role="status" aria-live="polite"><p id="status">Anahtarınız yalnızca giriş doğrulaması için kullanılır.</p><a id="download" hidden>İndir</a></div></section><script src="/static/app.js" defer></script>

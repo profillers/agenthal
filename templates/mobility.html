@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COP31 &amp; Elektrikli Gündem · AgentHAL</title><link rel="stylesheet" href="/static/portal.css"><link rel="stylesheet" href="/static/mobility.css"></head>
+<html lang="tr" data-theme="gece">
+<head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#10151c"><script src="/static/themes.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>COP31 &amp; Elektrikli Gündem · AgentHAL</title><link rel="stylesheet" href="/static/portal.css"><link rel="stylesheet" href="/static/mobility.css"><link rel="stylesheet" href="/static/themes.css"></head>
 <body><a class="skip-link" href="#main">İçeriğe geç</a>
 <main id="main" class="mobility-shell">
-<nav class="mobility-nav" aria-label="Ana gezinme"><a href="/">← Uygulamalara dön</a><span>AgentHAL / Gündem</span></nav>
+<nav class="mobility-nav" aria-label="Ana gezinme"><a href="/">← Uygulamalara dön</a><span>AgentHAL / Gündem</span>{% include '_theme_selector.html' %}</nav>
 <header class="mobility-header"><p class="mobility-eyebrow">İklim · Ulaşım · Politika</p><h1>COP31 &amp; Elektrikli Gündem</h1><p class="mobility-muted">Dolubatarya öncelikli haber akışı. Kısa Türkçe özetler, açık kaynaklar ve ayrı doğrulama düzeyleri.</p></header>
 {% if not authenticated %}
 <section class="mobility-panel mobility-login"><h2>Özel gündem alanı</h2><p>Haberleri ve kaynak kontrol durumunu görmek için giriş yapın.</p><form id="login-form" data-next="/mobilite/"><label for="key">Erişim anahtarı</label><input id="key" type="password" autocomplete="current-password" required><button type="submit">Giriş yap</button></form><div id="result" role="status" aria-live="polite"><p id="status">Anahtarınız yalnızca giriş doğrulaması için kullanılır.</p><a id="download" hidden>İndir</a></div></section><script src="/static/app.js" defer></script>

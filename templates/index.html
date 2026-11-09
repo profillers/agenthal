@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="tr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Cepte — AgentHAL</title><link rel="stylesheet" href="/static/app.css"><script src="/static/app.js" defer></script></head>
-<body><div class="shell"><header><a class="brand" href="/" aria-label="AgentHAL ana sayfa">AgentHAL<span class="dot"></span></a><span class="private">KİŞİSEL ARAÇLAR / 01</span></header>
+<html lang="tr" data-theme="gece">
+<head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#10151c"><script src="/static/themes.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cepte — AgentHAL</title><link rel="stylesheet" href="/static/app.css"><script src="/static/app.js" defer></script><link rel="stylesheet" href="/static/themes.css"></head>
+<body><div class="shell"><header><a class="brand" href="/" aria-label="AgentHAL ana sayfa">AgentHAL<span class="dot"></span></a><span class="private">KİŞİSEL ARAÇLAR / 01</span>{% include '_theme_selector.html' %}</header>
 <main><div class="intro"><span class="eyebrow">BAĞLANTIYI AL. DOSYAYI SAKLA.</span><h1>Cepte<span>.</span></h1><p>İzlemek ya da dinlemek için.<br>Bir bağlantı, istediğin biçim.</p></div>
 <section class="workspace" aria-label="Medya indirme">
 {% if not authenticated %}

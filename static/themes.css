@@ -1,0 +1,201 @@
+/* Loaded after route styles. Gece deliberately preserves their original layout.
+   Other themes change hierarchy, density and surfaces, not application semantics. */
+:root[data-theme="gece"] {
+  color-scheme: dark;
+  --warning: #f2c58b;
+}
+:root[data-theme="android"] {
+  color-scheme: light;
+  --bg: #f1f5eb; --sidebar: #e4ecdc; --surface: #fffffa;
+  --surface-hover: #e5eddf; --ink: #1c2a20; --muted: #4c5e50;
+  --subtle: #566957; --line: #b9c7b5; --accent: #28623d;
+  --accent-ink: #ffffff; --danger: #a52e2e; --warning: #775013;
+  --soft: #deecd5; --art: #deecd5; --radius: 26px;
+  --font: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+:root[data-theme="ios"] {
+  color-scheme: light;
+  --bg: #f2f3f7; --sidebar: #e9edf5; --surface: #ffffff;
+  --surface-hover: #e8effc; --ink: #182235; --muted: #526079;
+  --subtle: #5c6880; --line: #c1cad8; --accent: #1758b8;
+  --accent-ink: #ffffff; --danger: #b02432; --warning: #80500c;
+  --soft: #e7effd; --art: #e7effd; --radius: 16px;
+  --font: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+:root[data-theme="dashboard"] {
+  color-scheme: dark;
+  --bg: #0b1526; --sidebar: #08111f; --surface: #101f34;
+  --surface-hover: #172c45; --ink: #edf5ff; --muted: #b2c5da;
+  --subtle: #9bb2c9; --line: #314962; --accent: #72dce9;
+  --accent-ink: #06212a; --danger: #ffb6b6; --warning: #f2c58b;
+  --soft: #173c49; --art: #122c40; --radius: 5px;
+  --font: 'Segoe UI', Arial, sans-serif;
+}
+:root[data-theme="editorial"] {
+  color-scheme: light;
+  --bg: #f8f3e7; --sidebar: #f0eadb; --surface: #fffcf5;
+  --surface-hover: #eee7d5; --ink: #28352b; --muted: #536153;
+  --subtle: #5f6a59; --line: #c7c4ad; --accent: #315d3d;
+  --accent-ink: #ffffff; --danger: #a3332a; --warning: #785014;
+  --soft: #e7eadb; --art: #ecebdc; --radius: 2px;
+  --font: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+}
+/* Shared preference control: native keyboard behavior, no custom popup. */
+.theme-control {display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; min-width: 0; font-size: 12px; color: var(--muted);}
+.theme-control label {margin: 0; font: inherit; font-weight: 600;}
+[data-theme-select] {font: inherit; font-size: 14px; min-height: 44px; max-width: 100%; width: auto; padding: 8px 30px 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; touch-action: manipulation; cursor: pointer;}
+[data-theme-select]:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px;}
+.theme-help {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
+.topbar {height: auto; min-height: 83px; gap: 12px; flex-wrap: wrap; padding-block: 12px;}
+.cepte-header, .shell>header, .mobility-nav, .op-shell nav {flex-wrap: wrap;}
+/* Match route-specific legacy literals without changing default Gece colors. */
+:where(:root:not([data-theme="gece"])) {--paper: var(--bg); --card: var(--surface);}
+:where(:root:not([data-theme="gece"])) body {background: var(--bg); color: var(--ink); font-family: var(--font);}
+:where(:root:not([data-theme="gece"])) .nav-item.active {background: var(--soft); color: var(--accent);}
+:where(:root:not([data-theme="gece"])) .app-art {background: var(--art); border-color: var(--line); color: var(--accent);}
+:where(:root:not([data-theme="gece"])) .app-art>span {color: var(--muted);}
+:where(:root:not([data-theme="gece"])) .app-card:hover {border-color: var(--accent);}
+:where(:root:not([data-theme="gece"])) :is(input[type=url], input[type=password]) {background: var(--bg); border-color: var(--line); color: var(--ink);}
+:where(:root:not([data-theme="gece"])) input::placeholder {color: var(--subtle);}
+:where(:root:not([data-theme="gece"])) .format:has(input:checked) {background: var(--soft); border-color: var(--accent);}
+:where(:root:not([data-theme="gece"])) :is(.app-open, .workspace button, .download) {background: var(--accent); color: var(--accent-ink);}
+:where(:root:not([data-theme="gece"])) .app-open:hover,
+:where(:root:not([data-theme="gece"])) .workspace button:hover,
+:where(:root:not([data-theme="gece"])) .download:hover {background: var(--ink); color: var(--bg);}
+:where(:root:not([data-theme="gece"])) :is(.state-partial, .state-unavailable, .is-stale) {color: var(--warning);}
+:where(:root:not([data-theme="gece"])) :focus-visible {outline-color: var(--accent);}
+:where(:root:not([data-theme="gece"])) :is(.app-card, .workspace, .op-panel, .mobility-panel) {border-radius: var(--radius);}
+:where(:root:not([data-theme="gece"])) :is(.search-bar, .format, .secondary-button) {border-radius: var(--radius);}
+.mobility-login :is(input, button) {min-height: 44px;}
+
+/* Android — spacious launchpad and large, tactile, rounded groups. */
+[data-theme="android"] .hub-layout {grid-template-columns: 240px minmax(0, 1fr);}
+[data-theme="android"] .sidebar {padding-top: 38px;}
+[data-theme="android"] .nav-item {border-radius: 28px; min-height: 56px;}
+[data-theme="android"] .explore-main {padding-top: 52px;}
+[data-theme="android"] h1 {font-weight: 500; letter-spacing: -1px;}
+[data-theme="android"] .search-bar {border-radius: 32px; min-height: 64px;}
+[data-theme="android"] .category-button {border-radius: 24px; padding-inline: 20px; min-height: 48px;}
+[data-theme="android"] .app-card {grid-template-columns: 1fr;}
+[data-theme="android"] .app-art {min-height: 176px; border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row;}
+[data-theme="android"] .app-art svg {height: 142px;}
+[data-theme="android"] .app-detail {padding: 28px;}
+[data-theme="android"] .app-bottom {flex-wrap: wrap;}
+[data-theme="android"] :is(.app-open, .workspace button, .download, .mobility-login button, .op-shell button) {border-radius: 28px; min-height: 52px;}
+[data-theme="android"] :is(.workspace, .op-panel, .mobility-panel) {padding: 30px;}
+[data-theme="android"] .cepte-main {column-gap: 56px;}
+
+/* iOS — a horizontal directory above precise, grouped white lists. */
+[data-theme="ios"] .hub-layout {display: block;}
+[data-theme="ios"] .sidebar {position: static; height: auto; flex-direction: row; align-items: center; justify-content: space-between; padding: 18px 48px; border-right: 0; border-bottom: 1px solid var(--line); background: var(--surface);}
+[data-theme="ios"] :is(.nav-caption, .sidebar-note, .access-note) {display: none;}
+[data-theme="ios"] .topbar {min-height: 68px;}
+[data-theme="ios"] .explore-main {max-width: 1080px; padding-top: 36px;}
+[data-theme="ios"] h1 {font-weight: 700; letter-spacing: -1.2px;}
+[data-theme="ios"] .app-list {grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface);}
+[data-theme="ios"] .app-card {grid-template-columns: 112px minmax(0, 1fr); border: 0; border-bottom: 1px solid var(--line); border-radius: 0;}
+[data-theme="ios"] .app-card:last-child {border-bottom: 0;}
+[data-theme="ios"] .app-art {min-height: 160px; background: var(--surface); border: 0; padding: 16px;}
+[data-theme="ios"] .app-art svg {height: 90px;}
+[data-theme="ios"] .app-art>span {letter-spacing: 0; font-size: 9px;}
+[data-theme="ios"] .app-detail {padding: 24px 28px 24px 12px;}
+[data-theme="ios"] .app-detail h2 {font-size: 23px;}
+[data-theme="ios"] .app-open {background: var(--soft); color: var(--accent); border-radius: 22px;}
+[data-theme="ios"] .category-list {padding: 4px; border-radius: 10px; background: var(--sidebar); gap: 2px;}
+[data-theme="ios"] .category-button.selected {background: var(--surface); box-shadow: 0 1px 3px #18223515;}
+[data-theme="ios"] :is(.workspace, .op-panel, .mobility-panel) {border: 0; box-shadow: 0 1px 0 var(--line);}
+[data-theme="ios"] .intro h1 {font-size: clamp(56px, 6vw, 76px); font-weight: 700;}
+
+/* Dashboard — narrow navigation, compact rows, aligned numeric metadata. */
+[data-theme="dashboard"] .hub-layout {grid-template-columns: 184px minmax(0, 1fr);}
+[data-theme="dashboard"] .sidebar {padding: 22px 14px;}
+[data-theme="dashboard"] .brand {font-size: 22px;}
+[data-theme="dashboard"] .topbar {min-height: 66px; padding-inline: 30px;}
+[data-theme="dashboard"] .explore-main {padding: 30px; max-width: 1400px;}
+[data-theme="dashboard"] .page-heading {margin-bottom: 22px;}
+[data-theme="dashboard"] h1 {font-size: 30px; letter-spacing: -.7px;}
+[data-theme="dashboard"] .app-list {grid-template-columns: minmax(0, 1fr); gap: 10px;}
+[data-theme="dashboard"] .app-card {grid-template-columns: 86px minmax(0, 1fr);}
+[data-theme="dashboard"] .app-art {min-height: 170px; padding: 8px;}
+[data-theme="dashboard"] .app-art svg {height: 70px;}
+[data-theme="dashboard"] .app-art>span {font-size: 8px; letter-spacing: 0;}
+[data-theme="dashboard"] .app-detail {padding: 18px 22px;}
+[data-theme="dashboard"] .app-detail h2 {font-size: 22px;}
+[data-theme="dashboard"] .app-detail>p {margin-bottom: 12px; max-width: 74ch;}
+[data-theme="dashboard"] .app-meta {margin-bottom: 8px;}
+[data-theme="dashboard"] :is(.workspace, .op-panel, .mobility-panel) {padding: 20px;}
+[data-theme="dashboard"] :is(.op-meta, .mobility-times, .workspace-topline, .match-count, .format-tags) {font-family: Consolas, 'Courier New', monospace; font-variant-numeric: tabular-nums;}
+[data-theme="dashboard"] .mobility-content {gap: 18px; margin-top: 24px;}
+[data-theme="dashboard"] .mobility-news-list {gap: 12px;}
+[data-theme="dashboard"] .mobility-header {margin-block: 26px;}
+[data-theme="dashboard"] .intro h1 {font-size: 64px;}
+
+/* Editoryal — masthead, serif story titles, open rules and a reading measure. */
+[data-theme="editorial"] .hub-layout {display: block;}
+[data-theme="editorial"] .sidebar {position: static; height: auto; flex-direction: row; justify-content: space-between; align-items: center; padding: 22px 5%; background: var(--bg); border-right: 0; border-bottom: 2px solid var(--ink);}
+[data-theme="editorial"] :is(.nav-caption, .sidebar-note, .access-note) {display: none;}
+[data-theme="editorial"] .topbar {padding-inline: 5%; min-height: 64px;}
+[data-theme="editorial"] .explore-main {max-width: 1040px; padding-top: 46px;}
+[data-theme="editorial"] :is(h1, h2, h3, .intro h1) {font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.5px;}
+[data-theme="editorial"] .page-heading h1 {font-size: clamp(32px, 4vw, 50px);}
+[data-theme="editorial"] .lede {max-width: 52ch; line-height: 1.8;}
+[data-theme="editorial"] .app-list {grid-template-columns: minmax(0, 1fr); gap: 0;}
+[data-theme="editorial"] .app-card {grid-template-columns: 150px minmax(0, 1fr); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; overflow: visible;}
+[data-theme="editorial"] .app-art {background: transparent; border: 0; min-height: 220px;}
+[data-theme="editorial"] .app-art svg {height: 110px;}
+[data-theme="editorial"] .app-detail {padding: 30px 12px 30px 24px;}
+[data-theme="editorial"] .app-detail h2 {font-size: 32px;}
+[data-theme="editorial"] .app-detail>p {line-height: 1.8; font-size: 15px;}
+[data-theme="editorial"] .app-open {background: transparent; color: var(--accent); border-bottom: 1px solid var(--accent); border-radius: 0; padding-inline: 0;}
+[data-theme="editorial"] .search-bar {background: transparent; border-width: 0 0 1px; border-radius: 0; padding-inline: 0;}
+[data-theme="editorial"] :is(.op-shell, .mobility-shell) {max-width: 1120px;}
+[data-theme="editorial"] .op-panel {max-width: 820px; padding: 28px;}
+[data-theme="editorial"] .mobility-summary {font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.85; max-width: 65ch;}
+[data-theme="editorial"] .mobility-story h3 {font-size: 27px;}
+[data-theme="editorial"] .mobility-story.is-priority {border-left-width: 1px;}
+[data-theme="editorial"] .intro h1 {font-size: 80px;}
+
+@media (min-width: 1100px) {
+  [data-theme="android"] .app-list {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;}
+}
+@media (max-width: 1099px) {
+  [data-theme="android"] .hub-layout {grid-template-columns: 196px minmax(0, 1fr);}
+}
+@media (max-width: 720px) {
+  .topbar {min-height: 64px; padding-inline: 20px;}
+  .theme-control {gap: 6px;}
+  .theme-control label {font-size: 11px;}
+  [data-theme-select] {padding-inline: 10px 24px; font-size: 13px;}
+  .cepte-header .theme-control, .shell>header .theme-control {flex-basis: 100%; justify-content: flex-end;}
+  .mobility-nav .theme-control {flex-basis: 100%; justify-content: flex-end;}
+  .op-shell nav .theme-control {align-self: flex-end;}
+  [data-theme] .hub-layout {display: block;}
+  [data-theme] .sidebar {position: static; height: auto; flex-direction: row; align-items: center; justify-content: space-between; padding: 14px 20px;}
+  [data-theme] .explore-main {padding: 28px 20px 40px;}
+  [data-theme] .app-list {grid-template-columns: minmax(0, 1fr);}
+  [data-theme="android"] .app-card {grid-template-columns: minmax(0, 1fr);}
+  [data-theme="android"] .app-detail {padding: 24px;}
+  [data-theme="android"] .app-art {min-height: 145px;}
+  [data-theme="ios"] .app-card {grid-template-columns: 66px minmax(0, 1fr);}
+  [data-theme="ios"] .app-art {padding: 8px; flex-direction: column; min-height: 0;}
+  [data-theme="ios"] .app-art svg {width: 52px; height: 70px;}
+  [data-theme="ios"] .app-art>span {display: none;}
+  [data-theme="ios"] .app-detail {padding: 20px 16px 20px 4px;}
+  [data-theme="ios"] .app-bottom {flex-wrap: wrap; gap: 12px;}
+  [data-theme="ios"] .catalog-toolbar {flex-wrap: wrap;}
+  [data-theme="dashboard"] .app-card {grid-template-columns: 56px minmax(0, 1fr);}
+  [data-theme="dashboard"] .app-art {flex-direction: column; min-height: 0; padding: 6px;}
+  [data-theme="dashboard"] .app-art svg {width: 44px; height: 60px;}
+  [data-theme="dashboard"] .app-art>span {display: none;}
+  [data-theme="dashboard"] .app-detail {padding: 18px 14px;}
+  [data-theme="dashboard"] .app-bottom {flex-wrap: wrap;}
+  [data-theme="editorial"] .app-card {grid-template-columns: minmax(0, 1fr);}
+  [data-theme="editorial"] .app-art {display: none;}
+  [data-theme="editorial"] .app-detail {padding: 26px 0;}
+  [data-theme="editorial"] .app-detail h2 {font-size: 30px;}
+  [data-theme="editorial"] .intro h1 {font-size: 64px;}
+  [data-theme="editorial"] .op-panel {padding: 20px;}
+  [data-theme="android"] :is(.workspace, .op-panel, .mobility-panel) {padding: 22px 20px;}
+  .app-meta, .app-bottom {flex-wrap: wrap;}
+  .format-tags {flex-wrap: wrap;}
+}

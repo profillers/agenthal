@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-theme="gece">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+  <meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#10151c"><script src="/static/themes.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Keşfet — AgentHAL</title>
   <link rel="stylesheet" href="/static/portal.css"><script src="/static/portal.js" defer></script>
-</head>
+<link rel="stylesheet" href="/static/themes.css"></head>
 <body>
 <a class="skip-link" href="#main">İçeriğe geç</a>
 <div class="hub-layout">
@@ -16,7 +16,7 @@
     <div class="access-note"><span class="access-dot" aria-hidden="true"></span><span>{% if authenticated %}Erişim açık{% else %}Anahtarla korunan alan{% endif %}</span></div>
   </aside>
   <div class="main-area">
-    <header class="topbar"><span>Uygulama merkezi</span><span class="topbar-label">KİŞİSEL ARAÇLAR</span></header>
+    <header class="topbar"><span>Uygulama merkezi</span>{% include '_theme_selector.html' %}</header>
     <main id="main" class="explore-main">
       <div class="page-heading"><div><p class="eyebrow">AGENTHAL / KEŞFET</p><h1>Ne yapmak istersin?</h1><p class="lede">Bir araç seç. Gerekeni yap. Kaldığın yerden devam et.</p></div><span class="collection-label">Uygulama koleksiyonu</span></div>
       <section class="catalog" aria-label="Uygulamaları keşfet">
