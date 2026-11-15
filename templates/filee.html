@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr" data-theme="gece">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#10151c">
+<title>Dosya Dönüştür — AgentHAL</title>
+<script src="/static/themes.js"></script>
+<link rel="stylesheet" href="/static/portal.css"><link rel="stylesheet" href="/static/filee.css"><link rel="stylesheet" href="/static/themes.css">
+{% if authenticated %}<script src="/static/filee.js" defer></script>{% else %}<script src="/static/app.js" defer></script>{% endif %}
+</head>
+<body class="filee-page">
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<div class="filee-shell">
+<header class="filee-header"><a class="brand" href="/">Agent<span class="brand-hal">HAL</span></a><a href="/">← Tüm uygulamalar</a>{% include '_theme_selector.html' %}</header>
+<main id="main">
+<p class="eyebrow">AGENTHAL / DOSYA ARAÇLARI</p>
+<h1>Yeni biçim.<br>Aynı dosya.</h1>
+<p class="filee-lede">Görsellerini dönüştür, videonun sesini çıkar. Filee ile tek dosya, tek işlem.</p>
+<div class="filee-layout">
+{% if not authenticated %}
+<section class="filee-panel filee-login" aria-label="Giriş">
+<h2>Dosyalarını dönüştürmek için giriş yap</h2>
+<form id="login-form" data-next="/dosya-donustur/"><label for="key">Erişim anahtarı</label><input id="key" name="key" type="password" autocomplete="current-password" required maxlength="512"><button type="submit">Giriş yap →</button></form>
+<div id="result" role="status" aria-live="polite"><p id="status">AgentHAL için mevcut erişim anahtarını kullan.</p><a id="download" hidden>İndir</a></div>
+</section>
+{% else %}
+<form id="filee-form" class="filee-panel" enctype="multipart/form-data">
+<div class="filee-step"><span>01 / DOSYAN</span><p id="filee-help">PNG, JPG, JPEG, WEBP veya MP4 · En fazla 20 MiB</p></div>
+<div id="filee-drop" class="filee-drop"><label for="filee-file">Dosyanı buraya bırak veya seç</label><input id="filee-file" name="file" type="file" accept=".png,.jpg,.jpeg,.webp,.mp4" aria-describedby="filee-help"><p id="filee-name">Henüz dosya seçilmedi.</p></div>
+<div class="filee-step"><label for="filee-target">02 / HEDEF BİÇİM</label><select id="filee-target" name="target" disabled aria-describedby="filee-target-help"><option value="">Önce dosya seçin</option></select><p id="filee-target-help">Yalnızca dosyanıza uygun biçimler gösterilir.</p></div>
+<button id="filee-submit" type="submit" disabled>Dönüştür →</button>
+<div class="filee-result" role="status" aria-live="polite" aria-atomic="true"><p id="filee-status">Dosyanı seçerek başla.</p><a id="filee-download" class="filee-download" hidden>Hazır dosyayı indir ↓</a></div>
+<noscript>Dosya dönüştürmek için JavaScript'i etkinleştirin.</noscript>
+</form>
+{% endif %}
+<aside class="filee-panel filee-notes" aria-label="Gizlilik ve sınırlar"><p class="eyebrow">DOSYANIN YOLCULUĞU</p><h2>Sunucuda işlenir.<br>Kalıcı saklanmaz.</h2><p>Dosyalarınız sunucuya yüklenir ve AgentHAL sunucusunda işlenir. Kaynak ve çıktı dosyaları 1 saat sonra otomatik silinir. İndirme yalnızca bu tarayıcı oturumuna açıktır; bağlantıyı paylaşmak erişim vermez.</p><dl><div><dt>Görsel</dt><dd>PNG / JPG / WEBP → PNG / JPG / WEBP / PDF</dd></div><div><dt>Video</dt><dd>MP4 → MP3</dd></div><div><dt>Çıktı sınırı</dt><dd>Tek dosya · 50 MiB</dd></div><div><dt>İşlem sınırı</dt><dd>90 saniye · Sırayla işlenir</dd></div></dl><p>PDF girişi, animasyonlu görseller, arşivler, internet bağlantıları ve diğer ses biçimleri bu sürümde desteklenmez. Görseller en fazla 16 milyon piksel olabilir.</p><p>Dosyanızdaki özel bilgileri yüklemeden önce gözden geçirin. Bu hizmet çevrimdışı masaüstü uygulaması değildir.</p></aside>
+</div>
+</main>
+<footer class="filee-footer"><span>Filee · KnifeLemon · MIT lisansı</span><a href="/">Uygulama merkezine dön ↗</a></footer>
+</div>
+</body></html>

@@ -34,7 +34,8 @@ def create_app(config=None):
     @app.before_request
     def csrf():
         if request.method == 'POST':
-            if (not request.is_json or request.headers.get('X-AgentHAL') != '1'
+            filee_upload = (request.endpoint == 'filee_submit' and request.mimetype == 'multipart/form-data')
+            if ((not request.is_json and not filee_upload) or request.headers.get('X-AgentHAL') != '1'
                 or request.headers.get('Origin') != request.host_url.rstrip('/')
                 or request.headers.get('Sec-Fetch-Site') not in (None, 'same-origin', 'none')):
                 return jsonify(error='Güvenlik doğrulaması başarısız.'), 403
@@ -132,5 +133,8 @@ def create_app(config=None):
 
     from sitewrap import register_sitewrap
     register_sitewrap(app, authorized)
+
+    from filee import register_filee
+    register_filee(app, authorized)
 
     return app

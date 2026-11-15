@@ -14,6 +14,100 @@ Türkçe, özel erişimli medya indirme uygulaması ve uygulama merkezi. Flask +
 - Liste ve şablonlarda erişim anahtarı tutulmaz. Ana sayfadan uygulamaya ve
   uygulamadan ana sayfaya bağlantılar bulunur.
 
+## Dosya Dönüştür / Filee
+
+- `/dosya-donustur/`: Türkçe dosya aracı; oturumu olmayanlara giriş formu gösterir.
+  Yükleme, iş durumu ve indirme API'leri mevcut AgentHAL girişini gerektirir.
+  Uygulama kataloğundaki kimliği `dosya-donustur`.
+- Gerçek motor **KnifeLemon/Filee** resmî Linux CLI'sidir; FFmpeg'i tek başına
+  Filee gibi sunan alternatif yoktur. Bu depo Filee ikilisini, motorlarını veya
+  başka projelerin bağımlılıklarını içermez. Kaynak: https://github.com/KnifeLemon/Filee
+- İlk sürüm: PNG/JPG/JPEG/WEBP → PNG/JPG/WEBP/PDF ve MP4 → MP3.
+  PDF **girişi**, çok sayfalı çıktı, animasyon, SVG/HTML, arşiv, URL,
+  WAV/MP3 girişi, keyfî preset/flag ve yerinde kaynak değiştirme desteklenmez.
+- Dosyalar **sunucuya yüklenir**; çevrimdışı/yerel gizlilik vaadi verilmez.
+  Kaynak ve çıktı yüklemeden itibaren 1 saat sonra silinir (janitor en fazla
+  30 saniyelik aralıkla çalışır). Süresi dolan kayıt istek anında erişime kapanır.
+  Başarısız işin dosyaları hemen temizlenir. Dosya sistemi/izin hatasında araç
+  güvenli biçimde kapanır; silinemeyen veriye operatör müdahale etmelidir.
+
+### Operatör sözleşmesi — otomatik kurulum/dağıtım yok
+
+- `FILEE_RUNNER`: uygulama ayarı veya ortam değişkeni; varsayılan
+  `/usr/local/libexec/agenthal-filee`. Yalnızca ayrı kurulan, root'a ait ve
+  hizmet kullanıcısının değiştiremediği sandbox runner'a işaret etmelidir.
+  Eksik/çalıştırılamaz runner: 503; doğrudan Filee çalıştırma fallback'i yoktur.
+- `FILEE_DATA_DIR`: uygulama ayarı/ortam değişkeni; varsayılan `DATA_DIR/filee`
+  (üretimde `/var/lib/agenthal/filee`). Kök dizin hizmet kullanıcısına ait 0700,
+  gerçek dizin olmalıdır; symlink veya paylaşılan veri dizini kabul edilmez.
+- Runner çağrısı tam olarak aşağıdaki argv'dir; shell kullanılmaz:
+  ```text
+  /usr/local/libexec/agenthal-filee /var/lib/agenthal/filee/<UUID-v4> convert input.<izinli-uzantı> --to <hedef> -o output --json
+  ```
+  Beklenen tek çıktı `output/input.<hedef>`; JSON'un başarı iddiası yerine
+  dosyanın kendisi bağımsız doğrulanır. Çocuk ortamı yalnız PATH/LANG içerir.
+  stdin/stdout/stderr kapalıdır; kaynak adları ve iç hatalar istemciye aktarılmaz.
+- Runner zorunlu olarak **ağsız**, yalnız iş dizinini `/work` altında yazılabilir
+  bağlayan OS sandbox'ı kurmalıdır. Host sırlarını/diğer işleri bağlamamalı;
+  motor indirmemeli veya kurucu çalıştırmamalıdır. CPU/bellek/iş parçacığı/dosya
+  boyutu/PID sınırları ve sandbox yetenekleri operatör tarafından doğrulanır.
+  Python katmanı bu sandbox'ın yerine geçmez. İstenen bağımlılık Pillow 13.0.0'dır.
+- Tek WSGI worker korunmalıdır: kuyruk ve sahiplik bellektedir. İkinci worker,
+  preload/reload veya aynı veri köküyle ikinci servis güvenli değildir. Yeniden
+  başlatma önceki işleri ve sahiplikleri geçersiz kılar; başlangıçta yalnız UUID
+  biçimli, sınırlı eski iş dizinleri temizlenir. Bilinmeyen girişte, aşırı büyük
+  eski ağaçta veya 16'dan fazla kök girişinde araç güvenli kapanır; operatör inceler.
+- 1 etkin dönüştürme, bitmiş/hatalı/sıradaki işler dahil en fazla **4 kayıt**.
+  Multipart ayrıştırması için ayrıca 1 eşzamanlı kabul kapısı vardır. Kuyruk veya
+  disk rezervi doluysa 429. 20 MiB giriş, 50 MiB çıktı, 16 milyon piksel ve tek
+  görüntü karesi sınırı uygulanır. Her iş için 100 MiB ayrılır; toplam iş alanı
+  rezervi en fazla 400 MiB. Tek multipart spool'u buna yaklaşık 20 MiB ekleyebilir.
+  Yeni işten önce en az 100 MiB + 64 MiB boş disk aranır.
+- Çalışma sırasında 50 ms aralıklarla tüm iş ağacı ölçülür: 100 MiB, 16 giriş,
+  sınırlı derinlik; symlink/hardlink/özel dosya reddedilir. Limit/90 sn zaman aşımı
+  veya kapanışta **tüm süreç grubu** öldürülür. Son ölçüm çıkıştan sonra da yapılır.
+  Bunlar örneklemeli yumuşak limitlerdir; ani aşımı mutlak engellemek için runner
+  rlimit/cgroup sınırları ve ayrılmış dosya sistemi kotası da gerekir.
+- İndirme, izinli tam basename'i `O_NOFOLLOW` ve dizin fd'leriyle açar; aynı açık
+  fd üzerinde regular-file, link sayısı, boyut ve biçim başlığı doğrulanır.
+  Görseller Pillow ile sınırlı doğrulanır; PDF başlık/EOF ve MP3 başlığı kontrolü
+  tam içerik zararsızlığı garantisi değildir. Dosyalar daima ek olarak indirilir;
+  tarayıcıda HTML/SVG önizlemesi yoktur. Kaynak SHA-256'sı işlem sonunda değişmemelidir.
+- Nginx'te **yalnız tam `POST /api/filee/jobs` rotası** için en fazla 20 MiB +
+  64 KiB gövde izni gerekir; diğer rotaların küçük limitlerini büyütmeyin.
+  Flask global 4096 bayt sınırını korur; yalnız bu endpoint per-request limit alır.
+  Multipart için de `X-AgentHAL: 1`, tam Origin ve same-origin Fetch Metadata
+  kontrolü sürer. CORS açılmaz. Rate limit ve TLS operatör sorumluluğundadır.
+
+### Yeni HTTP uçları ve sahiplik
+
+- `GET /dosya-donustur/`: giriş gerektirir; 32 rastgele baytlık bağımsız
+  `agenthal_filee_owner` oturum çerezi üretir (`HttpOnly`, `SameSite=Strict`,
+  HTTPS'te `Secure`). Paylaşılan AgentHAL anahtarı sahiplik çerezi yerine geçmez.
+- `POST /api/filee/jobs`: tam olarak tek `file` ve tek `target` multipart alanı;
+  ekstra/tekrarlı alanlar reddedilir. Sayfa çerezi yoksa 403; başarılı kabul 202
+  ve `{id, status: "queued"}`. Kimlik dosya adı değil UUID-v4'tür.
+- `GET /api/filee/jobs/<UUID>`: `queued`, `running`, `ready`, `error`;
+  hazırsa yalnız bu araca ait indirme bağlantısı. İç dosya yolu/runner çıktısı yoktur.
+- `GET /api/filee/download/<UUID>`: mevcut ana oturum **ve aynı bağımsız sahip**
+  gerektirir. Başka tarayıcı/eksik sahip/bilinmeyen veya süresi dolan iş: 404;
+  ana oturum yok: 401; hazır değil: 409; değiştirilmiş/geçersiz çıktı: 410.
+
+### Filee doğrulama sınırı ve lisans
+
+`tests/test_filee.py` testlerinde açıkça **sahte çalıştırılabilir runner** kullanılır;
+Flask multipart → seri kuyruk → gerçek subprocess → doğrulanmış indirme yolu,
+sahiplik/CSRF/TTL/disk/symlink yarışı ve süreç grubu öldürme deterministik sınanır.
+`tests/test_filee_ui.py` ve Node VM testi gerçek gönderilen JS'yi çalıştırır.
+Bunlar gerçek Filee motoru veya canlı HTTPS kanıtı **değildir**. Dağıtımdan önce
+operatör gerçek runner ile PNG→WEBP, PNG→PDF, MP4→MP3 işlerini aynı Flask akışında
+hizmet kullanıcısı olarak ayrıca doğrulamalı; mobil/masaüstünde beş temayı incelemelidir.
+Bu değişikliğin kaynak hazırlığı commit/push/servis yeniden başlatma yapmaz.
+
+Filee: Copyright (c) 2026 Myeonggu Kim (KnifeLemon) and Filee contributors,
+MIT lisansı. Tam izin ve sorumluluk reddi `THIRD_PARTY_NOTICES.md` içindedir.
+Filee'nin kendi dağıtımındaki motor/kütüphane lisansları ayrıca korunmalıdır.
+
 ## Çalıştırma
 
 Python 3.11+ ve PATH üzerinde gerçek `ffmpeg`, `ffprobe` gerekir. Araç yolları
@@ -71,7 +165,7 @@ yoktur. İptal etmek için SITE_TOKEN değiştirin. Dosya TTL'si bundan bağıms
   `download_url`, hata durumunda Türkçe `error`. Süresi dolan/bilinmeyen UUID: 404.
 - `GET /download/<UUID>` → yetkili sabit dosya eki `AgentHAL.mp4` / `AgentHAL.mp3`.
   Hazır olmayan iş: 409. Doğrulanamayan çıktı: 410.
-- Bütün POST istekleri JSON, **`X-AgentHAL: 1`** ve gerçek origin ile birebir
+- Filee'nin yukarıda tanımlanan dar multipart istisnası dışında bütün POST istekleri JSON, **`X-AgentHAL: 1`** ve gerçek origin ile birebir
   eşleşen **`Origin: https://agenthal.tech`** ister. Origin yolu/son eğik çizgisi yok.
   Cross-site Fetch Metadata reddedilir; CORS açılmaz. API ve indirme giriş ister.
 - Kimlik yok: 401; CSRF: 403; girdi: 400; gövde >4096 bayt: 413;

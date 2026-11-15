@@ -34,5 +34,14 @@
     "path": "/uygulama-cevirici/",
     "icon": "tools",
     "formats": ["LG webOS", "IPK", "Android kaynak", "iOS kaynak"]
+  },
+  {
+    "id": "dosya-donustur",
+    "name": "Dosya Dönüştür",
+    "description": "Filee ile görsel biçimlerini dönüştür veya MP4 dosyasından MP3 ses çıkar. Dosyalar sunucuya yüklenir, 1 saat sonra silinir.",
+    "category": "Medya",
+    "path": "/dosya-donustur/",
+    "icon": "tools",
+    "formats": ["PNG", "JPG", "WEBP", "PDF", "MP3"]
   }
 ]
