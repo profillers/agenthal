@@ -1,0 +1,35 @@
+[Unit]
+Description=AgentHAL isolated Filee execution broker
+After=local-fs.target
+
+[Service]
+Type=simple
+User=agenthal
+Group=agenthal
+ExecStart=/usr/bin/python3 /usr/local/libexec/agenthal-filee-broker.py
+RuntimeDirectory=agenthal-filee
+RuntimeDirectoryMode=0700
+UMask=0077
+UnsetEnvironment=SITE_TOKEN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# Deliberately omit ProtectKernelTunables and ProtectKernelModules:
+# their proc submount locks prevent bubblewrap mounting fresh private /proc.
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+ReadWritePaths=/var/lib/agenthal/filee
+MemoryMax=600M
+CPUQuota=90%
+TasksMax=96
+LimitNOFILE=1024
+KillMode=control-group
+TimeoutStopSec=5
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

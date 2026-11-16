@@ -9,7 +9,10 @@ Bu dizindeki `sandbox_runner.py`, Filee'nin masaüstü arayüzünü değil resm�
 - SHA-256: `2d4fd69e9227a640befed7fb5b39a00d3bbef2d73d96806d2a37ec47cd4574ea`
 - Resmî checksum imzası, aynı etiketin `Directory.Build.props` dosyasındaki `FileeUpdatePublicKey` ile ECDSA/SHA-256 olarak doğrulandı. Çalıştırılabilir dosyalar Git'e eklenmez.
 - Kurulu dizin: `/opt/agenthal/filee-tools/v2.4.1/Filee-2.4.1-linux-x64` (root sahibi, servis kullanıcısı için salt okunur).
-- Çalıştırıcı hedefi: `/usr/local/libexec/agenthal-filee` (root:root, 0755).
+- Sandbox çalıştırıcısı: `/usr/local/libexec/agenthal-filee` (root:root, 0755).
+- Web uygulamasının `FILEE_RUNNER` ayarı: `/usr/local/libexec/agenthal-filee-client`.
+- Ayrı servis: `agenthal-filee-worker.service`; soket: `/run/agenthal-filee/broker.sock` (agenthal sahibi, 0600). Web istemcisi ve worker aynı `agenthal` UID'siyle çalışır; `SO_PEERCRED` belirli bir systemd servisini değil bu UID'yi doğrular.
+- Broker kodu `/usr/local/libexec/agenthal-filee-broker.py` olarak, istemci ve sandbox kodu gibi root sahibi kurulmalıdır. Worker ana sitenin EnvironmentFile dosyasını veya erişim anahtarlarını almaz.
 - İş dizini: `/var/lib/agenthal/filee/<UUID-v4>` (agenthal:agenthal, 0700).
 
 ## Güvenlik sözleşmesi
@@ -26,8 +29,10 @@ CPU süresi, çıktı dosyası, dosya tanıtıcıları ve süreç sayısı sın�
 
 ## systemd / nginx ön koşulları
 
-- Ana servisin `NoNewPrivileges`, `ProtectSystem`, `ProtectHome`, capabilities ve mevcut kaynak sınırlarını kaldırmayın.
-- Bubblewrap kendi izole ağının loopback arayüzünü kurarken `AF_NETLINK` gerektirir. İzinli ailelere yalnızca bunu ekleyin: `AF_INET AF_INET6 AF_UNIX AF_NETLINK`. `AF_PACKET` veya genel bir kısıt kaldırma gerekmez.
+- Ana web servisinin `NoNewPrivileges`, `ProtectSystem`, `ProtectHome`, `ProtectKernelTunables`, `ProtectKernelModules`, capabilities ve mevcut kaynak sınırlarını kaldırmayın. Web süreci dönüştürmeyi Unix soketi üzerinden ayrı worker'a iletir.
+- Worker kendi izole ağının loopback arayüzünü kurarken `AF_NETLINK` gerektirir. Worker izinli aileleri `AF_INET AF_INET6 AF_UNIX AF_NETLINK` olabilir; ana web servisine AF_NETLINK eklemek gerekmez.
+- Ana servisin proc alt-bağlarını maskeleyen `ProtectKernelTunables` / `ProtectKernelModules` ayarları bubblewrap'ın yeni özel proc bağlamasını engeller. Bu nedenle worker ayrı, yetkisiz kullanıcı bağlamında ve 600 MiB / %90 CPU sınırıyla çalışır; worker birimi bu iki proc-maskeleme ayarını içermez. Ana servisin ayarları aynen korunur. Worker'da capabilities yoktur ve yüklenen dosya yalnızca bubblewrap içindeki Filee'ye gider. Host `/proc` dizinini bağlamayın, özel proc'u kaldırmayın, genel kabuk çalıştırma yetkisi vermeyin.
+- Broker istekleri en fazla 4096 bayt ve sabit sekiz argümandır; soket eşinin UID'si doğrulanır. Tek iş sırayla yürütülür; istemci koptuğunda veya süre aşıldığında alt süreç grubu sonlandırılıp toplanır. Taşıma veya servis hatasında sandbox dışı alternatif yoktur.
 - Sadece yeni multipart yükleme uç noktasında nginx gövde sınırını yükseltin. Diğer uç noktaların mevcut küçük gövde sınırını koruyun.
 - Uygulama tek Gunicorn worker ile çalışır; süreç içi kuyruk için workers/preload/reload ayarları rastgele değiştirilmez.
 

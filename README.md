@@ -34,15 +34,18 @@ Türkçe, özel erişimli medya indirme uygulaması ve uygulama merkezi. Flask +
 ### Operatör sözleşmesi — otomatik kurulum/dağıtım yok
 
 - `FILEE_RUNNER`: uygulama ayarı veya ortam değişkeni; varsayılan
-  `/usr/local/libexec/agenthal-filee`. Yalnızca ayrı kurulan, root'a ait ve
-  hizmet kullanıcısının değiştiremediği sandbox runner'a işaret etmelidir.
+  `/usr/local/libexec/agenthal-filee`. Üretimde ana servisin kısıtları korunarak
+  `/usr/local/libexec/agenthal-filee-client` olarak ayarlanır; bu root sahibi istemci
+  yalnız yerel Unix soketindeki, ayrıca kaynakları sınırlı worker'a iş gönderir.
+  Worker yalnız root sahibi sandbox runner'ı çalıştırır; kurulum ayrıntıları
+  `deployment/filee/README.md` dosyasındadır.
   Eksik/çalıştırılamaz runner: 503; doğrudan Filee çalıştırma fallback'i yoktur.
 - `FILEE_DATA_DIR`: uygulama ayarı/ortam değişkeni; varsayılan `DATA_DIR/filee`
   (üretimde `/var/lib/agenthal/filee`). Kök dizin hizmet kullanıcısına ait 0700,
   gerçek dizin olmalıdır; symlink veya paylaşılan veri dizini kabul edilmez.
 - Runner çağrısı tam olarak aşağıdaki argv'dir; shell kullanılmaz:
   ```text
-  /usr/local/libexec/agenthal-filee /var/lib/agenthal/filee/<UUID-v4> convert input.<izinli-uzantı> --to <hedef> -o output --json
+  /usr/local/libexec/agenthal-filee-client /var/lib/agenthal/filee/<UUID-v4> convert input.<izinli-uzantı> --to <hedef> -o output --json
   ```
   Beklenen tek çıktı `output/input.<hedef>`; JSON'un başarı iddiası yerine
   dosyanın kendisi bağımsız doğrulanır. Çocuk ortamı yalnız PATH/LANG içerir.
@@ -81,7 +84,8 @@ Türkçe, özel erişimli medya indirme uygulaması ve uygulama merkezi. Flask +
 
 ### Yeni HTTP uçları ve sahiplik
 
-- `GET /dosya-donustur/`: giriş gerektirir; 32 rastgele baytlık bağımsız
+- `GET /dosya-donustur/`: oturumsuz ziyaretçiye giriş formu gösterir;
+  oturumlu ziyaretçiye 32 rastgele baytlık bağımsız
   `agenthal_filee_owner` oturum çerezi üretir (`HttpOnly`, `SameSite=Strict`,
   HTTPS'te `Secure`). Paylaşılan AgentHAL anahtarı sahiplik çerezi yerine geçmez.
 - `POST /api/filee/jobs`: tam olarak tek `file` ve tek `target` multipart alanı;
@@ -102,7 +106,7 @@ sahiplik/CSRF/TTL/disk/symlink yarışı ve süreç grubu öldürme deterministi
 Bunlar gerçek Filee motoru veya canlı HTTPS kanıtı **değildir**. Dağıtımdan önce
 operatör gerçek runner ile PNG→WEBP, PNG→PDF, MP4→MP3 işlerini aynı Flask akışında
 hizmet kullanıcısı olarak ayrıca doğrulamalı; mobil/masaüstünde beş temayı incelemelidir.
-Bu değişikliğin kaynak hazırlığı commit/push/servis yeniden başlatma yapmaz.
+Kaynak deposunun güncellenmesi tek başına canlı dağıtım yapmaz; yayın ve doğrulama ayrı operatör adımlarıdır.
 
 Filee: Copyright (c) 2026 Myeonggu Kim (KnifeLemon) and Filee contributors,
 MIT lisansı. Tam izin ve sorumluluk reddi `THIRD_PARTY_NOTICES.md` içindedir.
