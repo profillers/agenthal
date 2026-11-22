@@ -6,6 +6,18 @@ Türkçe, özel erişimli medya indirme uygulaması ve uygulama merkezi. Flask +
 
 - `/`: herkese açık uygulama kataloğu; arama ve kategori filtreleri tarayıcıda çalışır.
 - `/cepte/`: Cepte medya aracı; mevcut erişim anahtarı ve güvenli oturum çerezi korunur.
+- `/uygulama-cevirici/`: LG webOS paketi ve Android/iOS kaynak projesi üretimi.
+- `/dosya-donustur/`: Filee dosya dönüştürme aracı.
+- `/hazirlik/`: HAS Hazırlık Kütüphanesi.
+- One Piece Takibi ve COP31 & Elektrikli Gündem (mobilite) **yayından kaldırıldı**:
+  katalogda bulunmaz, normal `create_app` bu modüllerin rotalarını kaydetmez.
+  `/one-piece/`, `/one-piece/media/<dosya>`, `/api/onepiece`, `/mobilite/` ve
+  `/api/mobility` eski adresleri anonim ve oturumlu ziyaretçide 404 döner;
+  eski içerik veya giriş ekranı sunulmaz, yönlendirme yapılmaz.
+- Bu kaldırma veri silmez: `/opt/agenthal/content`, indirilmiş medya/ZIM arşivleri
+  ve kullanıcı dosyaları korunur. Tarihsel modül, şablon ve statik kaynaklar
+  bağımsız doğrulama/güvenlik testleri için kalabilir; üretimde kayıtlı değildir.
+  Zamanlanmış yayıncı işleri bu kaynak değişikliğinin kapsamı dışındadır.
 - Yeni bir uygulama kurulduğunda `app_catalog.json` dosyasına `id`, `name`,
   `description`, `category`, `path`, `icon`, `formats` alanları eklenir.
   Katalog her sayfa isteğinde okunur; liste değişikliği için sunucu yeniden başlatılmaz.
@@ -13,6 +25,34 @@ Türkçe, özel erişimli medya indirme uygulaması ve uygulama merkezi. Flask +
   ters vekil servisi ayrıca kurulmalıdır. Yalnız yerel `/uygulama/` yolları kabul edilir.
 - Liste ve şablonlarda erişim anahtarı tutulmaz. Ana sayfadan uygulamaya ve
   uygulamadan ana sayfaya bağlantılar bulunur.
+
+## HAS Hazırlık Kütüphanesi
+
+- `/hazirlik/`: HAS_Prepper_Disk fikrinden uyarlanan Türkçe ZIM başlangıç kütüphanesi.
+  Mevcut AgentHAL oturumu ve `data-next` giriş sözleşmesini kullanır; anonim
+  ziyaretçi yalnız giriş ekranını görür. Uygulama kataloğundaki kimliği `hazirlik`.
+- `/hazirlik/ara?kitap=<id>&q=<sorgu>`: manifestteki sabit arşivde en fazla 20 sonuç;
+  `/hazirlik/oku/<id>?entry=<arşiv-yolu>`: HTML olarak yorumlanmayan, sınırlandırılmış salt metin
+  okuma, aynı kitapta gezinme ve yeniden arama. Ham arşiv HTML'i çalıştırılmaz;
+  görseller, scriptler, stiller, formlar ve dış bağlantılar aktarılmaz.
+- `/api/prepper/library`: yalnız yetkili katalog. Servis/manifest hataları Türkçe
+  güvenli 503, geçersiz sorgu/yol 400, bilinmeyen kitap 404, oturumsuz API/arama/okuma 401.
+- Bağımsız Kiwix yalnız `127.0.0.1:8788` üzerinde dinler. Proxy ve yönlendirme
+  kapalıdır; socket timeout 5 saniye, 2 eşzamanlı çağrı; XML 256 KiB / 32 derinlik /
+  4096 düğüm, HTML 2 MiB, gösterilen metin 100.000 karakter / 100 aynı-kitap bağlantısı.
+- `PREPPER_MANIFEST` varsayılan `/opt/agenthal/content/prepper-library.json`;
+  `PREPPER_KIWIX_BASE` varsayılan `http://127.0.0.1:8788`. Kurulum, gerçek dosya
+  SHA-256/boyut/lisans doğrulaması, manifest şeması ve kaynak systemd unit'i
+  `deployment/prepper/README.md` içindedir. Bu depo ZIM dosyalarını içermez.
+- Arşivler sunucuda bulunduğundan içerik internetten yeniden indirilmez; **telefondan
+  siteye ulaşmak için internet gerekir**. Tam IIAB/Raspberry Pi, Wi-Fi hotspot,
+  haritalar veya 160 GB kütüphane kurulumu değildir. Acil durum talimatı garantisi yoktur.
+- Kaynak `schematrix/HAS_Prepper_Disk`, referans commit
+  `c6c89434b51afa19d026a48dbef4ec7747c90d14`, MIT © 2026 Burak Bozkurt.
+  Tam bildirim `THIRD_PARTY_NOTICES.md` içindedir; ZIM içerik lisansları bağımsızdır.
+- `tests/test_prepper.py` sentetik manifest/yerel HTTP ile katalog, arama, metin
+  okuyucu, auth/CSP, hatalar ve kaynak sınırlarını sınar. Bu testler gerçek ZIM
+  veya canlı HTTPS dağıtım kanıtı değildir. Kaynak değişikliği otomatik dağıtım yapmaz.
 
 ## Dosya Dönüştür / Filee
 

@@ -125,16 +125,13 @@ def create_app(config=None):
             except ValueError: return jsonify(error='Dosya doğrulanamadı.'),410
             return send_file(path,as_attachment=True,download_name='AgentHAL.'+record['format'],mimetype='video/mp4' if record['format']=='mp4' else 'audio/mpeg',conditional=False)
 
-    from onepiece import register_onepiece
-    register_onepiece(app, authorized)
-
-    from mobility import register_mobility
-    register_mobility(app, authorized)
-
     from sitewrap import register_sitewrap
     register_sitewrap(app, authorized)
 
     from filee import register_filee
     register_filee(app, authorized)
+
+    from prepper import register_prepper
+    register_prepper(app, authorized)
 
     return app

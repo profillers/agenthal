@@ -1,0 +1,32 @@
+[Unit]
+Description=AgentHAL HAS Prepper read-only Kiwix starter library
+After=network.target
+
+[Service]
+Type=simple
+User=agenthal
+Group=agenthal
+ExecStart=/usr/bin/kiwix-serve --address 127.0.0.1 --port 8788 --threads 2 --nosearchbar --blockexternal --searchLimit 1 /opt/agenthal/prepper-library/wikibooks_tr_all_maxi_2026-09.zim /opt/agenthal/prepper-library/wikisource_tr_all_maxi_2026-10.zim /opt/agenthal/prepper-library/wikiquote_tr_all_maxi_2026-07.zim
+UnsetEnvironment=SITE_TOKEN
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=400M
+CPUQuota=75%
+TasksMax=32
+LimitNOFILE=256
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

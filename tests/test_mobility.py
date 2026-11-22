@@ -23,6 +23,10 @@ def sample():
 def site(tmp_path, monkeypatch):
     app = factory(tmp_path, monkeypatch)
     app.config['MOBILITY_DATA_FILE'] = str(tmp_path / 'mobility.json')
+    # Legacy validation/security coverage is opt-in only on this test app.
+    from mobility import register_mobility
+    protected_probe = app.protect(lambda: True)
+    register_mobility(app, lambda: protected_probe() is True)
     try:
         yield app.test_client(), tmp_path, app
     finally:
@@ -183,13 +187,13 @@ def test_missing_corrupt_file_is_honest_and_private_file_types_are_not_read(site
     assert 'yerel dosya okuma' in result['availability_note_tr']
 
 
-def test_private_readonly_routes_and_catalog(site):
+def test_legacy_private_readonly_routes_not_in_published_catalog(site):
     client, _, app = site
     assert client.get('/api/mobility').status_code == 401
     html = client.get('/mobilite/').get_data(as_text=True)
     for text in ('id="login-form"', 'data-next="/mobilite/"', '/static/app.js', 'id="status"', 'id="download"'):
         assert text in html
-    assert 'href="/mobilite/"' in client.get('/').get_data(as_text=True)
+    assert 'href="/mobilite/"' not in client.get('/').get_data(as_text=True)
     login(client)
     result = client.get('/api/mobility')
     assert result.status_code == 200

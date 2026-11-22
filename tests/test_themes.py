@@ -26,20 +26,28 @@ class Markup(HTMLParser):
 @pytest.mark.parametrize('authenticated', [False, True])
 def test_every_page_has_shared_accessible_selector(tmp_path, monkeypatch, authenticated):
     app = factory(tmp_path, monkeypatch)
+    app.config['PREPPER_MANIFEST'] = str(tmp_path / 'missing-library.json')
     try:
         client = app.test_client()
         if authenticated:
             client.post('/login', json={'key': TOKEN}, headers={
                 'X-AgentHAL': '1', 'Origin': 'http://localhost'})
-        for route in ['/', '/cepte/', '/one-piece/', '/mobilite/']:
+        for route in ['/', '/cepte/', '/uygulama-cevirici/', '/dosya-donustur/', '/hazirlik/']:
             response = client.get(route)
-            assert response.status_code == 200
+            # The missing test manifest keeps HAS unavailable, not retired.
+            expected = 503 if authenticated and route == '/hazirlik/' else 200
+            assert response.status_code == expected
             html = response.get_data(as_text=True)
             elements = Markup(html).elements
             selects = [attrs for tag, attrs in elements if tag == 'select' and 'data-theme-select' in attrs]
             assert len(selects) == 1, route
             assert any(tag == 'label' and attrs.get('for') == selects[0]['id'] for tag, attrs in elements)
-            assert [(attrs['value']) for tag, attrs in elements if tag == 'option'] == [key for key, _ in THEMES]
+            # Other live tools have format/book selectors; inspect only the theme control.
+            import re
+            theme_select = re.search(r'<select\b[^>]*\bdata-theme-select\b[^>]*>(.*?)</select>', html, re.S)
+            assert theme_select is not None
+            theme_options = Markup(theme_select.group(1)).elements
+            assert [attrs['value'] for tag, attrs in theme_options if tag == 'option'] == [key for key, _ in THEMES]
             for key, label in THEMES:
                 assert f'value="{key}"' in html and f'>{label}</option>' in html
             assert 'value="gece" selected' in html

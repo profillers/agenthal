@@ -9,24 +9,6 @@
     "formats": ["MP4", "MP3"]
   },
   {
-    "id": "one-piece",
-    "name": "One Piece Takibi",
-    "description": "Resmî kaynaklardan doğrulanan manga bilgileri, kısa Türkçe spoiler özetleri ve kapak görselleri. Her gün saat başı kontrol.",
-    "category": "Manga",
-    "path": "/one-piece/",
-    "icon": "manga",
-    "formats": ["Türkçe", "Saatlik"]
-  },
-  {
-    "id": "mobilite",
-    "name": "COP31 & Elektrikli Gündem",
-    "description": "Dolubatarya öncelikli COP31, elektrikli araç ve ÖTV gündemi. Kaynakları, doğrulama düzeyi ve kontrol durumu ile kısa Türkçe haberler.",
-    "category": "Gündem",
-    "path": "/mobilite/",
-    "icon": "news",
-    "formats": ["COP31", "EV", "ÖTV", "2 saat"]
-  },
-  {
     "id": "uygulama-cevirici",
     "name": "Uygulama Çevirici",
     "description": "Site bağlantından LG webOS için IPK paketi, Android ve iOS için derlenecek kaynak projeler oluştur. Kurulum adımlarıyla indir.",
@@ -43,5 +25,14 @@
     "path": "/dosya-donustur/",
     "icon": "tools",
     "formats": ["PNG", "JPG", "WEBP", "PDF", "MP3"]
+  },
+  {
+    "id": "hazirlik",
+    "name": "HAS Hazırlık Kütüphanesi",
+    "description": "Sunucuda saklanan Türkçe ZIM arşivlerinde ara ve güvenli salt metin görünümünde oku. Siteye erişmek için internet gerekir; tam IIAB veya Wi-Fi hotspot kurulumu değildir.",
+    "category": "Bilgi",
+    "path": "/hazirlik/",
+    "icon": "notes",
+    "formats": ["Türkçe", "ZIM", "Salt metin"]
   }
 ]
